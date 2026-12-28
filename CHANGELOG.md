@@ -37,7 +37,7 @@ All notable changes to this project will be documented in this file.
 ### Verification
 
 - Compiled with 0 errors against Revit 2022, 2024 and 2026 installs.
-- The 2022 build was tested inside Revit 2022 with no issues reported.
+- Tested inside Revit 2022, 2024 and 2026 with no issues reported.
 
 ## [0.4.5] - 2026-09-02
 
