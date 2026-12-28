@@ -139,7 +139,9 @@ public static class ParameterReader
                 StorageType.Integer => parameter.AsInteger().ToString(CultureInfo.InvariantCulture),
                 StorageType.Double => parameter.AsDouble().ToString(CultureInfo.InvariantCulture),
                 StorageType.String => parameter.AsString(),
-                StorageType.ElementId => parameter.AsElementId()?.Value.ToString(CultureInfo.InvariantCulture),
+                StorageType.ElementId => parameter.AsElementId() is { } elementId
+                    ? RevitCompatibility.GetIdValue(elementId).ToString(CultureInfo.InvariantCulture)
+                    : null,
                 _ => null,
             };
         }

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>RevitParameterInspector</Name>
+    <Assembly>.\RevitParameterInspector.Revit.dll</Assembly>
+    <AddInId>B1A9A924-4227-4C82-A0D5-4400F594888F</AddInId>
+    <FullClassName>RevitParameterInspector.Revit.RevitParameterInspectorApplication</FullClassName>
+    <VendorId>RPI</VendorId>
+    <VendorDescription>RevitParameterInspector Contributors</VendorDescription>
+  </AddIn>
+</RevitAddIns>

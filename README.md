@@ -24,7 +24,8 @@ writer, a family editor, a QA/QC engine, or an AI chatbot.
 
 | Target Framework | Revit Version | Notes |
 |---|---|---|
-| `net48` | 2024 | |
+| `net48` | 2022 | build with `-p:RevitVersion=2022` (output in `bin/revit2022/`) |
+| `net48` | 2024 | default for this TFM |
 | `net8.0-windows` | 2025 (default) | |
 | `net8.0-windows` | 2026 | build with `-p:RevitVersion=2026` |
 
@@ -124,7 +125,8 @@ RevitElementBipChecker concept this project modernizes.
 
 | 目標框架 (Target Framework) | Revit 版本 | 備註 |
 | --- | --- | --- |
-| `net48` | 2024 |  |
+| `net48` | 2022 | 建置命令：`-p:RevitVersion=2022`（輸出在 `bin/revit2022/`） |
+| `net48` | 2024 | 預設 |
 | `net8.0-windows` | 2025 | 預設預期版本 |
 | `net8.0-windows` | 2026 | 建置命令：`-p:RevitVersion=2026` |
 

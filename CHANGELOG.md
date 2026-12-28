@@ -4,6 +4,41 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-27
+
+### Added
+
+- Revit 2022 support. Revit 2022 runs .NET Framework 4.8, so it reuses the existing `net48`
+  target - build it with `-p:RevitVersion=2022` (and `-p:RevitInstallDir=...` if Revit is not
+  under `C:\Program Files\Autodesk`). The 2022 build defines `REVIT2022` and writes to its own
+  `bin/revit2022/` tree so it never overwrites the 2024 `net48` output.
+- Install packaging for 2022: `install/addin/RevitParameterInspector2022.addin`,
+  `install/bundle/.../Contents/2022/`, a 2022 entry in `PackageContents.xml` (`SeriesMin` now
+  `R2022`), and `build-bundle.ps1` accepts/defaults to `-Versions 2022,2024,2025,2026`.
+
+### Changed
+
+- Add-in version bumped to 0.5.0 (`Directory.Build.props`).
+- `RevitCompatibility.GetIdValue`/`CreateElementId` now branch on `REVIT2024_OR_GREATER`:
+  Revit 2024+ uses `ElementId.Value`/`ElementId(long)`; 2022/2023 only have
+  `IntegerValue`/`ElementId(int)` (`CreateElementId` throws on ids above `int.MaxValue` there).
+  The two places that read `ElementId.Value` directly (`ClassificationInfoBuilder`,
+  `ParameterReader`) now go through `RevitCompatibility`.
+- Docs (`README`, `getting-started`, `build-guide`, `revit-version-support`, `install/README`)
+  updated for the fourth supported version.
+
+### Fixed
+
+- **Inspector** on a sheet with nothing selected failed with "View must have a Discipline
+  property": `ClassificationInfoBuilder` read `View.Discipline` on every view, and sheets have
+  none. It is now read only when `View.HasViewDiscipline()` is true (otherwise `Unknown`).
+  Affected every supported Revit version.
+
+### Verification
+
+- Compiled with 0 errors against Revit 2022, 2024 and 2026 installs.
+- The 2022 build was tested inside Revit 2022 with no issues reported.
+
 ## [0.4.5] - 2026-09-02
 
 ### Added
