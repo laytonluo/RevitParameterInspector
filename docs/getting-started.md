@@ -13,7 +13,7 @@ status, and `HANDOFF_RevitParameterInspector_V1_Full.md` for the full V1 specifi
 
 - .NET SDK 8.0+ (also used to build the `net48` targets via multi-targeting)
 - Visual Studio 2022 (17.8+) or the `dotnet` CLI
-- One of Revit 2024, 2025, or 2026 installed, for `RevitAPI.dll`/`RevitAPIUI.dll` and for
+- One of Revit 2022, 2024, 2025, or 2026 installed, for `RevitAPI.dll`/`RevitAPIUI.dll` and for
   actually running the add-in
 
 ## Building
@@ -22,11 +22,15 @@ The solution multi-targets so a single checkout can build for any supported Revi
 
 | Target Framework | Revit Version |
 |---|---|
+| `net48` with `-p:RevitVersion=2022` | 2022 (output in `bin/revit2022/`) |
 | `net48` | 2024 |
 | `net8.0-windows` | 2025 (default) |
 | `net8.0-windows` with `-p:RevitVersion=2026` | 2026 |
 
 ```bash
+# Revit 2022 (net48, own output tree under bin/revit2022/)
+dotnet build src/RevitParameterInspector.Revit -f net48 -p:RevitVersion=2022
+
 # Revit 2024 (net48)
 dotnet build src/RevitParameterInspector.Revit -f net48
 

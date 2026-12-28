@@ -20,8 +20,16 @@
   </PropertyGroup>
 
   <!-- Resolve which Revit version this TFM+property combination targets. -->
-  <PropertyGroup Condition="'$(TargetFramework)'=='net48'">
+  <!-- net48 covers Revit 2022 (-p:RevitVersion=2022) and 2024 (default); both run .NET Framework 4.8. -->
+  <PropertyGroup Condition="'$(TargetFramework)'=='net48' AND '$(RevitVersion)'==''">
     <EffectiveRevitVersion>2024</EffectiveRevitVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TargetFramework)'=='net48' AND '$(RevitVersion)'!=''">
+    <EffectiveRevitVersion>$(RevitVersion)</EffectiveRevitVersion>
+  </PropertyGroup>
+  <!-- A non-default net48 build (2022) gets its own bin\revit2022\ tree so it never overwrites the 2024 output. -->
+  <PropertyGroup Condition="'$(TargetFramework)'=='net48' AND '$(EffectiveRevitVersion)'!='2024'">
+    <BaseOutputPath>bin\revit$(EffectiveRevitVersion)\</BaseOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(TargetFramework)'=='net8.0-windows' AND '$(RevitVersion)'==''">
     <EffectiveRevitVersion>2025</EffectiveRevitVersion>
@@ -30,6 +38,10 @@
     <EffectiveRevitVersion>$(RevitVersion)</EffectiveRevitVersion>
   </PropertyGroup>
 
+  <!-- No *_OR_GREATER symbols: Revit 2022 predates every version-gated API (ElementId.Value is REVIT2024_OR_GREATER). -->
+  <PropertyGroup Condition="'$(EffectiveRevitVersion)'=='2022'">
+    <DefineConstants>$(DefineConstants);REVIT2022</DefineConstants>
+  </PropertyGroup>
   <PropertyGroup Condition="'$(EffectiveRevitVersion)'=='2024'">
     <DefineConstants>$(DefineConstants);REVIT2024;REVIT2024_OR_GREATER</DefineConstants>
   </PropertyGroup>

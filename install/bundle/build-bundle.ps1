@@ -10,7 +10,7 @@
     see docs/build-guide.md and docs/revit-version-support.md.
 
 .PARAMETER Versions
-    Which Revit versions to build. Defaults to all three supported versions.
+    Which Revit versions to build. Defaults to all four supported versions.
 
 .PARAMETER Configuration
     Build configuration (Debug/Release). Defaults to Release.
@@ -20,8 +20,8 @@
     ./install/bundle/build-bundle.ps1 -Versions 2025,2026 -Configuration Debug
 #>
 param(
-    [ValidateSet(2024, 2025, 2026)]
-    [int[]] $Versions = @(2024, 2025, 2026),
+    [ValidateSet(2022, 2024, 2025, 2026)]
+    [int[]] $Versions = @(2022, 2024, 2025, 2026),
 
     [ValidateSet('Debug', 'Release')]
     [string] $Configuration = 'Release'
@@ -34,7 +34,7 @@ $revitProject = Join-Path $repoRoot 'src\RevitParameterInspector.Revit'
 $bundleContents = Join-Path $PSScriptRoot 'RevitParameterInspector.bundle\Contents'
 
 function Get-TargetFramework([int] $version) {
-    if ($version -eq 2024) { return 'net48' }
+    if ($version -eq 2022 -or $version -eq 2024) { return 'net48' }
     return 'net8.0-windows'
 }
 
@@ -43,8 +43,8 @@ foreach ($version in $Versions) {
     Write-Host "==> Building for Revit $version ($tfm, $Configuration)" -ForegroundColor Cyan
 
     $buildArgs = @($revitProject, '-c', $Configuration, '-f', $tfm)
-    if ($version -eq 2026) {
-        $buildArgs += '-p:RevitVersion=2026'
+    if ($version -eq 2022 -or $version -eq 2026) {
+        $buildArgs += "-p:RevitVersion=$version"
     }
 
     & dotnet build @buildArgs
@@ -52,7 +52,12 @@ foreach ($version in $Versions) {
         throw "dotnet build failed for Revit $version (exit code $LASTEXITCODE). Is Revit $version installed? See docs/build-guide.md."
     }
 
-    $outputDir = Join-Path $revitProject "bin\$Configuration\$tfm"
+    # net48 serves both 2022 and 2024; a non-default (2022) build lands in its own bin\revit<version> tree.
+    $outputDir = if ($version -eq 2022) {
+        Join-Path $revitProject "bin\revit2022\$Configuration\$tfm"
+    } else {
+        Join-Path $revitProject "bin\$Configuration\$tfm"
+    }
     if (-not (Test-Path $outputDir)) {
         throw "Expected build output not found: $outputDir"
     }

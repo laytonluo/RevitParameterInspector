@@ -31,7 +31,8 @@ maps those to Revit versions like this:
 
 | `TargetFramework` | `RevitVersion` property | Resolves to | Define constants |
 |---|---|---|---|
-| `net48` | (ignored) | 2024 | `REVIT2024`, `REVIT2024_OR_GREATER` |
+| `net48` | unset | 2024 | `REVIT2024`, `REVIT2024_OR_GREATER` |
+| `net48` | `2022` | 2022 | `REVIT2022` (no `*_OR_GREATER` symbols) |
 | `net8.0-windows` | unset | 2025 | `REVIT2025`, `REVIT2024_OR_GREATER`, `REVIT2025_OR_GREATER` |
 | `net8.0-windows` | `2026` | 2026 | `REVIT2026`, `REVIT2024_OR_GREATER`, `REVIT2025_OR_GREATER` |
 
@@ -48,6 +49,7 @@ Always pass `-f` (or `-p:RevitVersion=...`) explicitly - building without it att
 Revit version at once:
 
 ```bash
+dotnet build src/RevitParameterInspector.Revit -f net48 -p:RevitVersion=2022             # 2022 (output: bin/revit2022/)
 dotnet build src/RevitParameterInspector.Revit -f net48                                   # 2024
 dotnet build src/RevitParameterInspector.Revit -f net8.0-windows                          # 2025
 dotnet build src/RevitParameterInspector.Revit -f net8.0-windows -p:RevitVersion=2026     # 2026

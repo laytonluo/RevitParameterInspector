@@ -1,5 +1,6 @@
 using Autodesk.Revit.DB;
 using RevitParameterInspector.Dictionary;
+using RevitParameterInspector.Revit.Compatibility;
 using CoreModels = RevitParameterInspector.Core.Models;
 
 namespace RevitParameterInspector.Revit.Builders;
@@ -48,7 +49,10 @@ public static class ClassificationInfoBuilder
             IsDatumElement = isDatumElement,
             IsSystemFamily = isSystemFamily,
             IsLoadableFamily = isLoadableFamily,
-            Discipline = element is View view ? MapDiscipline(view.Discipline) : CoreModels.Discipline.Unknown,
+            // Sheets and some other views have no Discipline; reading it throws and aborts the whole inspection.
+            Discipline = element is View view && view.HasViewDiscipline()
+                ? MapDiscipline(view.Discipline)
+                : CoreModels.Discipline.Unknown,
         };
 
         classification.SupportedInspectionGroups.Add("Identity");
@@ -152,7 +156,7 @@ public static class ClassificationInfoBuilder
             return null;
         }
 
-        var idValue = category.Id.Value;
+        var idValue = RevitCompatibility.GetIdValue(category.Id);
         return idValue >= 0 ? null : (BuiltInCategory)(int)idValue;
     }
 }
